@@ -588,7 +588,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "Tested beyond the development set.",
         headingWidth: "4xl",
         intro:
-          "After the development pipeline reached 100% on its 22-question tuning set, a completely new 30-question held-out evaluation set was created and committed before running the final evaluation.",
+          "After the development pipeline reached 100% on its 22-question tuning set, the final evaluation was run on a separate, held-out 30-question evaluation set.",
         tile: "large",
         columns: "2-4",
         items: [

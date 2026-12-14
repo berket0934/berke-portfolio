@@ -142,7 +142,7 @@ export const caseStudies: CaseStudy[] = [
         steps: [
           { number: "01", title: "IMU Data", description: "Multichannel acceleration data from body-mounted sensors." },
           { number: "02", title: "Windowing", description: "500-sample sliding windows with 50% overlap." },
-          { number: "03", title: "Normalization", description: "Z-score normalization applied to each window." },
+          { number: "03", title: "Normalization", description: "Z-score normalization is applied per recording chunk." },
           { number: "04", title: "1D CNN", description: "Feature extraction using convolutional neural network layers." },
           { number: "05", title: "Classification", description: "Softmax output predicts the human activity class." },
           { number: "06", title: "Evaluation", description: "Performance evaluated using accuracy and F1 score." },
@@ -381,7 +381,7 @@ export const caseStudies: CaseStudy[] = [
           {
             kicker: "Rolling xG Production",
             value: "≥ 10.0",
-            text: "Each team must generate at least 10 expected goals across its previous four matches.",
+            text: "Each team's last four matches must total at least 10.0 combined xG.",
           },
         ],
       },

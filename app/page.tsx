@@ -135,9 +135,6 @@ export default function Home() {
       MATLAB
     </span>
     <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-400">
-      Simulink
-    </span>
-    <span className="rounded-full border border-white/10 px-4 py-2 text-sm text-gray-400">
       IMU
     </span>
   </div>

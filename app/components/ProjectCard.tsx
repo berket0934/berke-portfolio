@@ -5,12 +5,31 @@ type ProjectCardProps = {
   index: number;
 };
 
+// Full class names are spelled out so Tailwind can detect them.
+const cardStyles = {
+  blue: {
+    card: "border-white/10 bg-white/[0.03] hover:border-blue-500/40 hover:bg-white/[0.05] hover:shadow-[0_0_50px_rgba(59,130,246,0.08)]",
+    visual: "border-white/10",
+    pipeline: "from-blue-500/15 via-black to-purple-600/10",
+    label: "text-blue-400",
+    link: "text-blue-400 hover:text-blue-300",
+  },
+  amber: {
+    card: "border-amber-400/30 bg-amber-400/[0.05] hover:border-amber-300/60 hover:bg-amber-400/[0.08] hover:shadow-[0_0_60px_rgba(251,191,36,0.12)]",
+    visual: "border-amber-400/20",
+    pipeline: "from-amber-400/15 via-black to-yellow-600/10",
+    label: "text-amber-400",
+    link: "text-amber-400 hover:text-amber-300",
+  },
+};
+
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const number = String(index + 1).padStart(2, "0");
+  const style = cardStyles[project.accent ?? "blue"];
 
   return (
-    <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-white/[0.05] hover:shadow-[0_0_50px_rgba(59,130,246,0.08)]">
-      <div className="mb-8 overflow-hidden rounded-2xl border border-white/10">
+    <div className={`flex h-full flex-col rounded-3xl border p-8 transition duration-300 hover:-translate-y-1 ${style.card}`}>
+      <div className={`mb-8 overflow-hidden rounded-2xl border ${style.visual}`}>
         {project.image ? (
           <img
             src={project.image}
@@ -18,9 +37,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             className="aspect-video w-full object-cover"
           />
         ) : project.pipeline ? (
-          <div className="flex aspect-video items-center justify-center bg-gradient-to-br from-blue-500/15 via-black to-purple-600/10">
+          <div className={`flex aspect-video items-center justify-center bg-gradient-to-br ${style.pipeline}`}>
             <div className="text-center">
-              <p className="text-sm uppercase tracking-[0.3em] text-blue-400">
+              <p className={`text-sm uppercase tracking-[0.3em] ${style.label}`}>
                 {project.pipeline.label}
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 px-6 text-xs text-gray-400">
@@ -76,7 +95,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
       <a
         href={`/projects/${project.slug}`}
-        className="mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium text-blue-400 transition hover:text-blue-300"
+        className={`mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium transition ${style.link}`}
       >
         View Case Study
         <span>→</span>

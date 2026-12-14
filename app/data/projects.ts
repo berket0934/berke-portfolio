@@ -17,6 +17,8 @@ export type Project = {
   metrics?: ProjectMetric[];
   /** Shown in place of metrics when a project has none. */
   highlight?: string;
+  // Optional accent colour for a card that should stand out.
+  accent?: "amber";
 };
 
 export const projects: Project[] = [
@@ -58,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     slug: "local-verified-rag",
+    accent: "amber",
     title: "Local Verified RAG",
     description:
       "Fully local Retrieval-Augmented Generation system combining semantic retrieval, structured claim generation, evidence filtering and NLI-based verification to produce grounded answers.",

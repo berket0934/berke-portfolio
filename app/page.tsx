@@ -467,6 +467,9 @@ export default function Home() {
       "Simulink",
       "Data Analysis",
       "Next.js",
+      "RAG",
+      "LLM",
+      "Streamlit",
     ].map((skill) => (
       <span
         key={skill}
@@ -490,6 +493,8 @@ export default function Home() {
         "Time-Series Modeling",
         "Data Engineering",
         "Applied Machine Learning",
+        "Agentic AI",
+        "MCP",
       ].map((topic) => (
         <span
           key={topic}

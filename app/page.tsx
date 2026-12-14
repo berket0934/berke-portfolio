@@ -52,7 +52,7 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section className="relative z-10 flex min-h-[85vh] items-center px-6">
+      <section className="relative z-10 flex min-h-[85vh] items-center px-6 pt-28 sm:pt-0">
         <div className="mx-auto w-full max-w-6xl">
 
           <p className="mb-6 text-sm uppercase tracking-[0.35em] text-blue-500">

@@ -220,7 +220,6 @@ export default function HumanMotionRecognition() {
           <div className="mt-8 flex flex-wrap gap-3">
             {[
               "MATLAB",
-              "Simulink",
               "Deep Learning",
               "1D CNN",
               "IMU Sensors",

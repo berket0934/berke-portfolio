@@ -88,11 +88,27 @@ export type CaseStudy = {
   links: { label: string; href: string; primary?: boolean }[];
   technologies: string[];
   note?: { variant: "plain" | "boxed"; text: string };
+  seo: {
+    title: string;
+    description: string;
+    ogTitle: string;
+    ogDescription: string;
+    // Defaults to the hero image when not set.
+    ogImage?: string;
+  };
 };
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: "human-motion-recognition",
+    seo: {
+      title: "Human Motion Recognition with IMU Sensors",
+      description:
+        "A 1D CNN that classifies five human activities from multichannel IMU acceleration data, using sliding-window segmentation and per-window normalization.",
+      ogTitle: "Human Motion Recognition Using IMU Sensors",
+      ogDescription:
+        "Case study: segmenting raw IMU signals into windows and classifying lying, sitting, standing, walking and running with a 1D CNN in MATLAB.",
+    },
     accent: "blue",
     eyebrow: "Deep Learning · Sensor Analytics",
     title: "Human Motion Recognition",
@@ -183,6 +199,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "heart-risk-ai",
+    seo: {
+      title: "HeartRisk AI: Cardiovascular Risk Prediction",
+      description:
+        "A deep neural network that predicts heart disease from 13 clinical features in the UCI Cleveland dataset. An educational project, not a diagnostic tool.",
+      ogTitle: "HeartRisk AI · Cardiovascular Risk Prediction",
+      ogDescription:
+        "Case study: preprocessing clinical data, training a fully connected network with TensorFlow and Keras, and reporting recall alongside accuracy.",
+    },
     accent: "blue",
     eyebrow: "Deep Learning · Healthcare Data",
     title: "HeartRisk AI",
@@ -282,6 +306,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "football-xg-analytics",
+    seo: {
+      title: "Football xG Analytics: Double Pressure Model",
+      description:
+        "A rule-based statistical model using rolling xG data from five European leagues to flag high-scoring match candidates, built with leakage-safe features.",
+      ogTitle: "Football xG Analytics · Double Pressure Model",
+      ogDescription:
+        "Case study: collecting Understat match data, building rolling team metrics with Pandas, and filtering matches with a two-team threshold rule.",
+    },
     accent: "blue",
     eyebrow: "Sports Analytics · Statistical Modeling",
     title: "Football xG Analytics",
@@ -389,6 +421,15 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "local-verified-rag",
+    seo: {
+      title: "Local Verified RAG: Grounded AI Answering",
+      description:
+        "A fully local RAG pipeline that checks each generated claim against retrieved evidence with NLI and refuses to answer when the evidence is insufficient.",
+      ogTitle: "Local Verified RAG · Grounded AI Answering System",
+      ogDescription:
+        "Case study: retrieval, structured claim generation and DeBERTa-based verification with open-source models. Reached 96.67% accuracy on a separate 30-question held-out test set.",
+      ogImage: "/og/local-verified-rag.png",
+    },
     accent: "amber",
     eyebrow: "RAG · Local LLM · Verification",
     title: "Local Verified RAG",

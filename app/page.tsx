@@ -2,6 +2,12 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import ProjectCard from "./components/ProjectCard";
 import HowIEvaluate from "./components/HowIEvaluate";
 import { projects } from "./data/projects";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-black text-white">

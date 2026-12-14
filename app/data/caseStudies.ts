@@ -66,13 +66,22 @@ export type CalloutSection = {
   text: string;
 };
 
+export type ReflectionSection = {
+  kind: "reflection";
+  eyebrow: string;
+  heading: string;
+  limitations: string[];
+  learnings: string[];
+};
+
 export type CaseStudySection =
   | SplitSection
   | StepsSection
   | StatsSection
   | VersionsSection
   | PanelSection
-  | CalloutSection;
+  | CalloutSection
+  | ReflectionSection;
 
 export type CaseStudy = {
   slug: string;
@@ -180,6 +189,21 @@ export const caseStudies: CaseStudy[] = [
         footnote:
           "The main classification challenge occurred between walking and standing, while activities such as lying and running achieved particularly strong performance.",
       },
+      {
+        kind: "reflection",
+        eyebrow: "Limitations & Learnings",
+        heading: "Where the results stop, and what carried forward.",
+        limitations: [
+          "The model was trained and tested on a single dataset with two accelerometers, on the lower back and thigh. Other sensor placements and devices were not tested.",
+          "Seven activity labels with too little data were excluded, so the model recognises five activities only.",
+          "Walking and standing remain the main source of confusion, and the model has only been evaluated offline on recorded files.",
+        ],
+        learnings: [
+          "The saved model was selected by validation F-score rather than accuracy, because the activity classes are imbalanced.",
+          "Per-class results showed what a single accuracy figure hides: static postures were classified almost perfectly, while similar upright activities were confused.",
+          "Next step: real-time inference on live IMU streams and a larger, more varied dataset.",
+        ],
+      },
     ],
     links: [
       {
@@ -280,6 +304,21 @@ export const caseStudies: CaseStudy[] = [
         ],
         footnote:
           "The model achieved strong overall classification performance while maintaining high recall, an important metric for identifying positive cases within the dataset.",
+      },
+      {
+        kind: "reflection",
+        eyebrow: "Limitations & Learnings",
+        heading: "Where the results stop, and what carried forward.",
+        limitations: [
+          "The model is trained on the UCI Cleveland dataset: 297 patient records after removing rows with missing values.",
+          "All results come from a single 80/20 train-test split, about 60 test patients. No cross-validation or external dataset was used, so a different split could change the numbers.",
+          "This is an experimental study, not a diagnostic tool. The results do not establish clinical validity.",
+        ],
+        learnings: [
+          "Recall was reported next to accuracy, because missing a patient with heart disease costs more than a false alarm. Precision for the disease class (0.81) stayed below recall (0.88).",
+          "The scaler and encoder were fitted on the training split only, so no test data leaked into preprocessing.",
+          "Next step: cross-validation instead of a single split, and evaluation on data from other sources.",
+        ],
       },
     ],
     links: [
@@ -392,6 +431,21 @@ export const caseStudies: CaseStudy[] = [
         compact: true,
         paragraphs: [
           "Rolling statistics are shifted by one match before being merged back into the dataset. This ensures that the current match does not contribute to the features used to evaluate that same match.",
+        ],
+      },
+      {
+        kind: "reflection",
+        eyebrow: "Limitations & Learnings",
+        heading: "Where the results stop, and what carried forward.",
+        limitations: [
+          "This is a rule-based statistical filter, not a trained model. Its two thresholds, 3.5 and 10.0, were set by hand.",
+          "The thresholds were chosen and evaluated on the same single season, with no out-of-sample test and no comparison against the overall Over 2.5 rate.",
+          "Data collection depends on the structure of Understat's pages, so a layout change would break it.",
+        ],
+        learnings: [
+          "Rolling four-match totals are shifted by one match with shift(1) before being merged back, so a match is never evaluated with statistics that include its own result.",
+          "Keeping the logic rule-based makes every selected match traceable to two explicit thresholds.",
+          "Next step: test the thresholds on other seasons and report the overall Over 2.5 rate next to the filter's hit rate.",
         ],
       },
     ],
@@ -568,6 +622,21 @@ export const caseStudies: CaseStudy[] = [
         eyebrow: "Key Engineering Lesson",
         heading: "A stronger system is not always a more complicated system.",
         text: "Several experimental versions introduced additional verification logic but caused measurable regressions. The final architecture returned to the strongest V2 baseline and added only narrow, isolated deterministic fallbacks. This preserved existing behavior while solving specific reasoning failures.",
+      },
+      {
+        kind: "reflection",
+        eyebrow: "Limitations & Learnings",
+        heading: "Where the results stop, and what carried forward.",
+        limitations: [
+          "Both evaluation sets use one short knowledge document, a 112-word e-commerce policy. Performance on longer or multi-document sources has not been measured.",
+          "The 96.67% result comes from a 30-question held-out set (15 answerable, 15 unanswerable) written for this project. It is not a public benchmark.",
+          "The verifier checks whether a claim is supported, not whether it answers the question. This gap caused the one held-out error.",
+        ],
+        learnings: [
+          "Development and test results are kept separate. The 100% score is a tuning result on the 22-question development set; only the held-out set measures performance on unseen questions.",
+          "V3 and V4 lowered development-set accuracy from 90.91% (V2) to 72.73% and 77.27%. These are development results, not independent test scores, and they led back to the V2 baseline.",
+          "Next step: a dedicated question-to-answer relevance check and larger, multi-domain evaluation sets.",
+        ],
       },
     ],
     links: [

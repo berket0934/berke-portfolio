@@ -1,5 +1,6 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import ProjectCard from "./components/ProjectCard";
+import HowIEvaluate from "./components/HowIEvaluate";
 import { projects } from "./data/projects";
 export default function Home() {
   return (
@@ -125,6 +126,10 @@ export default function Home() {
 
 </div>
 </section>
+
+{/* How I Evaluate */}
+<HowIEvaluate />
+
 {/* About */}
 <section id="about" className="relative z-10 px-6 py-32">
   <div className="mx-auto max-w-6xl">

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type {
   Accent,
@@ -402,10 +403,15 @@ export default function CaseStudy({ study }: { study: CaseStudyData }) {
 
           {study.image && (
             <div className="mt-14 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- kept as plain img, same as before */}
-              <img
+              {/* Above the fold and usually the LCP element: load it eagerly. */}
+              <Image
                 src={study.image.src}
                 alt={study.image.alt}
+                width={1672}
+                height={941}
+                sizes="(min-width: 1200px) 1152px, calc(100vw - 48px)"
+                loading="eager"
+                fetchPriority="high"
                 className="aspect-video w-full object-cover"
               />
             </div>

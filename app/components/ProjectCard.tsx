@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Project } from "../data/projects";
 
 type ProjectCardProps = {
@@ -31,9 +32,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
     <div className={`flex h-full flex-col rounded-3xl border p-8 transition duration-300 hover:-translate-y-1 ${style.card}`}>
       <div className={`mb-8 overflow-hidden rounded-2xl border ${style.visual}`}>
         {project.image ? (
-          <img
+          <Image
             src={project.image}
             alt={project.imageAlt ?? project.title}
+            width={1672}
+            height={941}
+            sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
             className="aspect-video w-full object-cover"
           />
         ) : project.pipeline ? (

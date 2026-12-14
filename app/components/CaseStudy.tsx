@@ -6,6 +6,7 @@ import type {
   CaseStudy as CaseStudyData,
   CaseStudySection,
   PanelSection,
+  ReflectionSection,
   SplitSection,
   StatsSection,
   StepsSection,
@@ -340,6 +341,47 @@ function Callout({ s, a }: { s: CalloutSection; a: AccentClasses }) {
   );
 }
 
+function Reflection({ s, a }: { s: ReflectionSection; a: AccentClasses }) {
+  const columns = [
+    { title: "Limitations", items: s.limitations },
+    { title: "Learnings", items: s.learnings },
+  ];
+
+  return (
+    <section className="relative z-10 px-6 py-24">
+      <div className="mx-auto max-w-6xl">
+        <Eyebrow a={a}>{s.eyebrow}</Eyebrow>
+        <Heading className="max-w-4xl">{s.heading}</Heading>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {columns.map((column) => (
+            <div
+              key={column.title}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-7"
+            >
+              <h3 className="text-sm uppercase tracking-[0.2em] text-gray-500">
+                {column.title}
+              </h3>
+
+              <ul className="mt-6 space-y-5">
+                {column.items.map((item) => (
+                  <li key={item} className="flex gap-4 leading-7 text-gray-400">
+                    <span
+                      aria-hidden="true"
+                      className={`mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-current ${a.text}`}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Section({ s, a }: { s: CaseStudySection; a: AccentClasses }) {
   switch (s.kind) {
     case "split":
@@ -354,6 +396,8 @@ function Section({ s, a }: { s: CaseStudySection; a: AccentClasses }) {
       return <Panel s={s} a={a} />;
     case "callout":
       return <Callout s={s} a={a} />;
+    case "reflection":
+      return <Reflection s={s} a={a} />;
   }
 }
 

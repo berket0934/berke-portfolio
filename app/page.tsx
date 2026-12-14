@@ -56,22 +56,28 @@ export default function Home() {
         <div className="mx-auto w-full max-w-6xl">
 
           <p className="mb-6 text-sm uppercase tracking-[0.35em] text-blue-500">
-            AI · Machine Learning · Data
+            AI · Agentic AI · Engineering
           </p>
 
           <h1 className="max-w-5xl text-6xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
-            Building intelligent
+            Building AI systems
             <br />
-            systems with
+            you can
             <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-              {" "}data.
+              {" "}verify.
             </span>
           </h1>
 
           <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-400">
-            I&apos;m Berke Tüylek, an Electronics & Communication Engineering
-            student focused on machine learning, deep learning and
-            data-driven software.
+            I&apos;m Berke Tüylek, working in agentic e-commerce and AI
+            automation at E-Trink Global while completing my final year in
+            Electronics &amp; Communication Engineering at ITU.
+          </p>
+
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-400">
+            My work spans applied machine learning, verified RAG systems, and
+            agentic AI. I focus on building systems that are measurable,
+            tested, and grounded in evidence.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">

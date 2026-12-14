@@ -398,7 +398,7 @@ export default function Home() {
   </h3>
 
   <p className="mt-2 text-gray-400">
-    B.Sc. Electronics & Communication Engineering
+    B.Sc. Electronics & Communication Engineering · English-taught program
   </p>
 
   <p className="mt-4 text-sm leading-6 text-gray-500">

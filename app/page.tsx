@@ -420,6 +420,21 @@ export default function Home() {
 
     <div>
       <h3 className="text-lg font-semibold">
+        E-Trink Global
+      </h3>
+      <p className="mt-1 text-sm text-gray-500">
+        Agentic E-Commerce &amp; AI Automation · Oct 2026 – Present
+      </p>
+      <p className="mt-3 leading-7 text-gray-400">
+        Working on agentic commerce and AI automation, with responsibilities
+        across Shopify product data and catalog management, GEO / AI engine
+        optimization, and AI agents for product listing, LLM compatibility
+        and agentic scoring.
+      </p>
+    </div>
+
+    <div className="border-t border-white/10 pt-6">
+      <h3 className="text-lg font-semibold">
         Garanti BBVA Technology
       </h3>
       <p className="mt-1 text-sm text-gray-500">

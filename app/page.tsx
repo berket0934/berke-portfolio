@@ -69,7 +69,7 @@ export default function Home() {
           </h1>
 
           <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-400">
-            I'm Berke Tüylek, an Electronics & Communication Engineering
+            I&apos;m Berke Tüylek, an Electronics & Communication Engineering
             student focused on machine learning, deep learning and
             data-driven software.
           </p>
@@ -381,7 +381,7 @@ export default function Home() {
         </h2>
 
         <p className="mt-8 text-lg leading-8 text-gray-400">
-          I'm Berke Tüylek, an Electronics & Communication Engineering
+          I&apos;m Berke Tüylek, an Electronics & Communication Engineering
           student at Istanbul Technical University with a growing focus on
           artificial intelligence, machine learning and data-driven software.
         </p>
@@ -514,11 +514,11 @@ export default function Home() {
       </p>
 
       <h2 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
-        Let's build something interesting.
+        Let&apos;s build something interesting.
       </h2>
 
       <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-400">
-        I'm open to opportunities in artificial intelligence, machine learning,
+        I&apos;m open to opportunities in artificial intelligence, machine learning,
         data and software development.
       </p>
 

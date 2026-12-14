@@ -476,7 +476,6 @@ export default function Home() {
       "Machine Learning",
       "1D CNN",
       "MATLAB",
-      "Simulink",
       "Data Analysis",
       "Next.js",
       "RAG",

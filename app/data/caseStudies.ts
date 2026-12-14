@@ -104,7 +104,7 @@ export const caseStudies: CaseStudy[] = [
     seo: {
       title: "Human Motion Recognition with IMU Sensors",
       description:
-        "A 1D CNN that classifies five human activities from multichannel IMU acceleration data, using sliding-window segmentation and per-window normalization.",
+        "A 1D CNN that classifies five human activities from multichannel IMU acceleration data, using sliding-window segmentation and per-chunk normalization.",
       ogTitle: "Human Motion Recognition Using IMU Sensors",
       ogDescription:
         "Case study: segmenting raw IMU signals into windows and classifying lying, sitting, standing, walking and running with a 1D CNN in MATLAB.",

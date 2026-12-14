@@ -410,6 +410,7 @@ export default function Home() {
   </p>
 </div>
       </div>
+<div>
 <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
   <p className="text-sm uppercase tracking-[0.2em] text-blue-500">
     Experience
@@ -446,7 +447,7 @@ export default function Home() {
   </div>
 </div>
       {/* Skills */}
-<div>
+<div className="mt-10">
   <p className="mb-6 text-sm uppercase tracking-[0.25em] text-gray-500">
     Technologies
   </p>
@@ -499,6 +500,7 @@ export default function Home() {
       ))}
     </div>
   </div>
+</div>
 </div>
 
     </div>
